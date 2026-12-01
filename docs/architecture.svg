@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="240" viewBox="0 0 820 240">
+  <rect width="820" height="240" fill="#f8fafc" rx="8"/>
+  <text x="410" y="28" font-family="Segoe UI, Arial" font-size="15" font-weight="bold" fill="#14365d" text-anchor="middle">Enterprise GraphRAG &amp; Governed MCP Architecture</text>
+  <rect x="25" y="70" width="165" height="90" rx="8" fill="#14365d"/>
+  <text x="107" y="105" font-family="Segoe UI, Arial" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">Governed MCP Server</text>
+  <text x="107" y="125" font-family="Segoe UI, Arial" font-size="10" fill="#cbd5e1" text-anchor="middle">Tenant RBAC + Step Budget</text>
+  <text x="107" y="142" font-family="Segoe UI, Arial" font-size="10" fill="#cbd5e1" text-anchor="middle">Langfuse Trace Spans</text>
+  <line x1="190" y1="115" x2="230" y2="115" stroke="#475569" stroke-width="2"/>
+  <rect x="230" y="70" width="245" height="90" rx="8" fill="#0f766e"/>
+  <text x="352" y="105" font-family="Segoe UI, Arial" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">Multi-Tenant Hybrid Retriever</text>
+  <text x="352" y="125" font-family="Segoe UI, Arial" font-size="10" fill="#ccfbf1" text-anchor="middle">BM25 Lexical + TF-IDF Cosine</text>
+  <text x="352" y="142" font-family="Segoe UI, Arial" font-size="10" fill="#ccfbf1" text-anchor="middle">Reciprocal Rank Fusion (RRF)</text>
+  <line x1="475" y1="115" x2="515" y2="115" stroke="#475569" stroke-width="2"/>
+  <rect x="515" y="70" width="275" height="90" rx="8" fill="#1d4ed8"/>
+  <text x="652" y="105" font-family="Segoe UI, Arial" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">Enterprise Knowledge Graph</text>
+  <text x="652" y="125" font-family="Segoe UI, Arial" font-size="10" fill="#dbeafe" text-anchor="middle">2-Hop Policy &amp; Control Traversal</text>
+  <text x="652" y="142" font-family="Segoe UI, Arial" font-size="10" fill="#dbeafe" text-anchor="middle">Strict tenant_id Isolation</text>
+</svg>
