@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from graphrag.hybrid_retriever import DocumentChunk, MultiTenantHybridRetriever  # noqa: E402
 from graphrag.knowledge_graph import EnterpriseKnowledgeGraph  # noqa: E402
 from graphrag.mcp_server import GovernedMCPServer  # noqa: E402
+from graphrag.telemetry import export_traces_jsonl  # noqa: E402
 
 
 def _build_fixture() -> GovernedMCPServer:
@@ -44,3 +45,14 @@ def test_rbac_and_step_budget_enforcement() -> None:
         mcp.invoke("graph_expand", tenant_id="tenant-a", role="analyst", entity_ids=["pol-iso42001"])
     with pytest.raises(PermissionError):
         mcp.invoke("graphrag_search", tenant_id="tenant-a", role="architect", step_index=4, query="ISO")
+
+
+def test_trace_jsonl_export(tmp_path: Path) -> None:
+    mcp = _build_fixture()
+    mcp.invoke("graphrag_search", tenant_id="tenant-a", role="architect", query="ISO 42001")
+    out = tmp_path / "traces.jsonl"
+    written = export_traces_jsonl(mcp.traces, out)
+    assert written == 1
+    content = out.read_text(encoding="utf-8")
+    assert "langfuse-otel-v1" in content
+    assert "mcp.graphrag_search" in content
