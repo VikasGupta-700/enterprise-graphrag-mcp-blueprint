@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from graphrag.eval_metrics import mean_reciprocal_rank, precision_at_k, recall_at_k  # noqa: E402
 from graphrag.hybrid_retriever import DocumentChunk, MultiTenantHybridRetriever  # noqa: E402
 from graphrag.knowledge_graph import EnterpriseKnowledgeGraph  # noqa: E402
 from graphrag.mcp_server import GovernedMCPServer  # noqa: E402
@@ -56,3 +57,11 @@ def test_trace_jsonl_export(tmp_path: Path) -> None:
     content = out.read_text(encoding="utf-8")
     assert "langfuse-otel-v1" in content
     assert "mcp.graphrag_search" in content
+
+
+def test_retrieval_eval_metrics() -> None:
+    retrieved = ["doc-2", "doc-1", "doc-3"]
+    relevant = {"doc-1", "doc-4"}
+    assert precision_at_k(retrieved, relevant, k=2) == 0.5
+    assert recall_at_k(retrieved, relevant, k=2) == 0.5
+    assert mean_reciprocal_rank([(retrieved, relevant), (["doc-1"], {"doc-1"})]) == 0.75
