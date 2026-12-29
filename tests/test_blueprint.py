@@ -65,3 +65,14 @@ def test_retrieval_eval_metrics() -> None:
     assert precision_at_k(retrieved, relevant, k=2) == 0.5
     assert recall_at_k(retrieved, relevant, k=2) == 0.5
     assert mean_reciprocal_rank([(retrieved, relevant), (["doc-1"], {"doc-1"})]) == 0.75
+
+
+def test_end_to_end_benchmark_metrics() -> None:
+    sys.path.insert(0, str(ROOT / "eval"))
+    from run_benchmark import run_benchmark  # noqa: E402
+
+    report = run_benchmark()
+    assert report["precision_at_1"] == 1.0
+    assert report["recall_at_3"] == 1.0
+    assert report["mrr"] == 1.0
+    assert report["traces_recorded"] == 3
